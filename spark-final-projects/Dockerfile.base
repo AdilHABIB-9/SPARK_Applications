@@ -6,12 +6,11 @@ ENV SPARK_HOME=/opt/spark
 ENV HADOOP_HOME=/opt/hadoop
 ENV PATH=$PATH:$SPARK_HOME/bin:$SPARK_HOME/sbin:$HADOOP_HOME/bin
 
-# 1. System utilities, Python 3, and sbt (for Project 1.1 Scala)
-RUN apt-get update && apt-get install -y curl gnupg procps python3 python3-pip vim && rm -rf /var/lib/apt/lists/* \
-    && mkdir -p /etc/apt/keyrings \
-    && curl -fsSL "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x2EE0EA64E40A89B84B2DF73499E82A75642AC823" | gpg --dearmor -o /etc/apt/keyrings/sbt.gpg \
-    && echo "deb [signed-by=/etc/apt/keyrings/sbt.gpg] https://repo.scala-sbt.org/scalasbt/debian all main" > /etc/apt/sources.list.d/sbt.list \
-    && apt-get update && apt-get install -y sbt && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y curl procps python3 python3-pip vim && rm -rf /var/lib/apt/lists/* \
+    && curl -fSL "https://github.com/sbt/sbt/releases/download/v1.10.7/sbt-1.10.7.tgz" -o /tmp/sbt.tgz \
+    && tar -xzf /tmp/sbt.tgz -C /opt/ \
+    && ln -s /opt/sbt/bin/sbt /usr/local/bin/sbt \
+    && rm /tmp/sbt.tgz
 
 # 2. Install Apache Spark 3.5.5
 RUN curl -fSL "https://archive.apache.org/dist/spark/spark-${SPARK_VERSION}/spark-${SPARK_VERSION}-bin-hadoop3.tgz" -o /tmp/spark.tgz \
